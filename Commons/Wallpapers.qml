@@ -154,16 +154,27 @@ QtObject {
     readonly property FileView store: FileView {
         path: root.stateDir + "/wallpaper.json"
         atomicWrites: true
-        printErrors: false
+        printErrors: true
         onLoaded: {
+            console.info("Shoji: wallpaper state loaded:", text());
             try {
                 const saved = JSON.parse(text());
                 root.current = saved.path || "";
                 if (saved.dir)
                     root.dir = saved.dir;
             } catch (e) {
+                console.warn("Shoji: wallpaper state parse failed:", e);
                 root.current = "";
             }
+        }
+        onSaved: {
+            console.info("Shoji: wallpaper state saved:", text());
+        }
+        onSaveFailed: error => {
+            console.warn("Shoji: wallpaper state save failed:", error);
+        }
+        onLoadFailed: error => {
+            console.warn("Shoji: wallpaper state load failed:", error);
         }
     }
 
