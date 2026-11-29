@@ -18,6 +18,7 @@ ShellRoot {
         Notifs.hidePopup();
         ClipboardHistory.start();
         IdleManager.start();
+        Power.start();
     }
 
     Variants {

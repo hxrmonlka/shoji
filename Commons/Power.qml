@@ -21,6 +21,9 @@ QtObject {
     readonly property int batteryPercentage: batteryAvailable ? Math.max(0, Math.min(100, Math.round(batteryDevice.percentage * 100))) : 0
     readonly property bool batteryCharging: batteryAvailable && (batteryDevice.state === UPowerDeviceState.Charging || batteryDevice.state === UPowerDeviceState.PendingCharge)
     readonly property bool batteryLow: batteryAvailable && !batteryCharging && batteryPercentage <= 15
+    readonly property bool batteryWarning: settingsLoaded && laptopModeEnabled && batteryAvailable && !batteryCharging && batteryPercentage <= Settings.batteryWarningLevel
+
+    property bool started: false
 
     readonly property string batteryIcon: {
         if (!batteryAvailable)
@@ -102,6 +105,18 @@ QtObject {
             PowerProfiles.profile = PowerProfile.Performance;
     }
 
+    function start(): void {
+        started = true;
+        warnBattery();
+    }
+
+    function warnBattery(): void {
+        if (!started || !batteryWarning)
+            return;
+        Notifs.notice("Battery low", batteryPercentage + "% remaining. Plug in the charger.", batteryIcon, 8);
+    }
+
+    onBatteryWarningChanged: warnBattery()
     onLaptopModeEnabledChanged: syncLaptopMode()
     onHasPerformanceProfileChanged: syncLaptopMode()
     onSettingsLoadedChanged: syncLaptopMode()

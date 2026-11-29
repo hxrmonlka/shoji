@@ -355,6 +355,17 @@ QtObject {
             def: false
         },
         {
+            key: "batteryWarningLevel",
+            cat: "features",
+            section: "System",
+            label: "Battery warning level (%)",
+            desc: "Laptop mode warns once when the battery falls to this level while discharging.",
+            min: 5,
+            max: 50,
+            step: 5,
+            def: 25
+        },
+        {
             key: "ripple",
             cat: "features",
             section: "Interface",
@@ -665,6 +676,7 @@ QtObject {
     readonly property int visualizerGain: get("visualizerGain")
     readonly property bool clipboardHistory: get("clipboardHistory")
     readonly property bool laptopMode: get("laptopMode")
+    readonly property int batteryWarningLevel: get("batteryWarningLevel")
     readonly property bool ripple: get("ripple")
     readonly property string searchEngine: get("searchEngine")
     readonly property string spotlightView: get("spotlightView")

@@ -15,7 +15,8 @@ QtObject {
             body: "",
             appName: "",
             icon: "",
-            image: ""
+            image: "",
+            glyph: ""
         })
 
     readonly property var items: server.trackedNotifications.values.slice(-30).reverse()
@@ -33,11 +34,26 @@ QtObject {
             body: n.body,
             appName: n.appName,
             icon: n.appIcon || n.desktopEntry,
-            image: n.image
+            image: n.image,
+            glyph: ""
         };
         popup = n;
         const t = n.urgency === NotificationUrgency.Critical ? 12 : n.expireTimeout > 0 ? Math.max(3, Math.min(10, n.expireTimeout)) : 5;
         popupTimer.interval = t * 1000;
+        popupTimer.restart();
+    }
+
+    function notice(summary, body, glyph, seconds) {
+        popupInfo = {
+            summary: summary,
+            body: body,
+            appName: "shoji",
+            icon: "",
+            image: "",
+            glyph: glyph
+        };
+        popup = noticeHandle;
+        popupTimer.interval = seconds * 1000;
         popupTimer.restart();
     }
 
@@ -88,6 +104,8 @@ QtObject {
         onNotification: n => root.received(n)
         Component.onCompleted: console.log("shoji-notif server up")
     }
+
+    readonly property Notice noticeHandle: Notice {}
 
     readonly property Timer clearTimer: Timer {
         onTriggered: {

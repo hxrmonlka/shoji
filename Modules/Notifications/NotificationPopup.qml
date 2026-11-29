@@ -108,6 +108,7 @@ Item {
                     anchors.fill: parent
                     size: 44
                     icon: root.info.icon
+                    fallback: root.info.glyph || "\uf2d0"
                     visible: root.info.image.length === 0
                 }
             }
