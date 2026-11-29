@@ -12,6 +12,7 @@
           ../shell.qml
           ../Commons
           ../Modules
+          ../matugen
           ../scripts
         ])
         ../Modules/Greeter;
