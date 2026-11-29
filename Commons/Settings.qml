@@ -593,6 +593,37 @@ QtObject {
             desc: "Used by the Lumina update check as ALICE_DOTFILES.",
             type: "string",
             def: ""
+        },
+        {
+            key: "idleEnabled",
+            cat: "system",
+            section: "Idle",
+            label: "Idle lock and suspend",
+            desc: "Lock after idleTimeout, then suspend after idleSleep. Keep awake still blocks this.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "idleTimeout",
+            cat: "system",
+            section: "Idle",
+            label: "Idle timeout (s)",
+            desc: "Seconds with no input before the session locks. Does not count while Keep awake is on.",
+            min: 1,
+            max: 86400,
+            step: 30,
+            def: 900
+        },
+        {
+            key: "idleSleep",
+            cat: "system",
+            section: "Idle",
+            label: "Suspend after lock (s)",
+            desc: "Seconds to wait after a confirmed lock before suspend. 0 suspends at once.",
+            min: 0,
+            max: 86400,
+            step: 1,
+            def: 0
         }
     ]
 
@@ -658,6 +689,9 @@ QtObject {
     readonly property string screenshotDir: get("screenshotDir")
     readonly property string nightCommand: get("nightCommand")
     readonly property string aliceDotfiles: get("aliceDotfiles")
+    readonly property bool idleEnabled: get("idleEnabled")
+    readonly property int idleTimeout: get("idleTimeout")
+    readonly property int idleSleep: get("idleSleep")
 
     function get(key) {
         const d = defs[key];

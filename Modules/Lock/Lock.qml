@@ -11,7 +11,9 @@ Scope {
         onLockStateChanged: {
             if (!lock.locked && LockState.locked)
                 LockState.locked = false;
+            LockState.sessionSecure = lock.locked && lock.secure;
         }
+        onSecureStateChanged: LockState.sessionSecure = lock.locked && lock.secure
 
         WlSessionLockSurface {
             id: surface

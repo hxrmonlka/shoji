@@ -17,6 +17,7 @@ ShellRoot {
         Display.restore();
         Notifs.hidePopup();
         ClipboardHistory.start();
+        IdleManager.start();
     }
 
     Variants {

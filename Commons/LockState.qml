@@ -10,6 +10,7 @@ QtObject {
     id: root
 
     property bool locked: false
+    property bool sessionSecure: false
     property bool unlocking: false
     property string password: ""
     property bool busy: false
