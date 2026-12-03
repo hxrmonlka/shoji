@@ -13,10 +13,14 @@ Item {
     readonly property string volumeIcon: Audio.muted || Audio.volume <= 0.001 ? "\uf026" : Audio.volume > 0.5 ? "\uf028" : "\uf027"
 
     Column {
+        id: clockBlock
+
         anchors.left: parent.left
         anchors.leftMargin: 24
         anchors.verticalCenter: parent.verticalCenter
         spacing: 2
+        scale: clockButton.press
+        transformOrigin: Item.Left
 
         Text {
             text: Qt.formatDateTime(ShellState.clock.date, "HH:mm")
@@ -41,6 +45,8 @@ Item {
     }
 
     Column {
+        id: rightBlock
+
         anchors.right: parent.right
         anchors.rightMargin: 22
         anchors.verticalCenter: parent.verticalCenter
@@ -48,8 +54,12 @@ Item {
         spacing: 12
 
         Row {
+            id: mediaRow
+
             width: parent.width
             spacing: 10
+            scale: mediaButton.press
+            transformOrigin: Item.Left
 
             Item {
                 width: 52
@@ -177,6 +187,7 @@ Item {
                     text: "\uf1eb"
                     color: root.wifiOn ? Theme.m3OnSurface : Theme.m3Outline
                     opacity: root.wifiOn ? 1 : 0.55
+                    scale: wifiButton.press
                     font.family: Theme.fontIcon
                     font.pixelSize: 15
 
@@ -185,6 +196,14 @@ Item {
                             duration: 160
                         }
                     }
+
+                    GlanceButton {
+                        id: wifiButton
+
+                        anchors.fill: parent
+                        anchors.margins: -6
+                        onClicked: ShellState.openControl()
+                    }
                 }
 
                 Text {
@@ -192,6 +211,7 @@ Item {
                     text: "\uf293"
                     color: root.btOn ? Theme.m3OnSurface : Theme.m3Outline
                     opacity: root.btOn ? 1 : 0.55
+                    scale: btButton.press
                     font.family: Theme.fontIcon
                     font.pixelSize: 15
 
@@ -199,6 +219,14 @@ Item {
                         ColorAnimation {
                             duration: 160
                         }
+                    }
+
+                    GlanceButton {
+                        id: btButton
+
+                        anchors.fill: parent
+                        anchors.margins: -6
+                        onClicked: ShellState.openControl()
                     }
                 }
 
@@ -208,6 +236,17 @@ Item {
                     color: Theme.m3OnSurface
                     font.family: Theme.fontIcon
                     font.pixelSize: 15
+                    scale: volumeButton.press
+
+                    GlanceButton {
+                        id: volumeButton
+
+                        anchors.fill: parent
+                        anchors.margins: -6
+                        scrollable: true
+                        onClicked: Audio.toggleMute()
+                        onScrolled: dy => ShellState.stepVolume(dy)
+                    }
                 }
 
                 GlanceBell {
@@ -293,5 +332,27 @@ Item {
                 screen: root.screen
             }
         }
+    }
+
+    GlanceButton {
+        id: clockButton
+
+        x: clockBlock.x - 8
+        y: clockBlock.y - 4
+        width: clockBlock.width + 16
+        height: clockBlock.height + 8
+        pressedScale: 0.97
+        onClicked: ShellState.openTab("calendar")
+    }
+
+    GlanceButton {
+        id: mediaButton
+
+        x: rightBlock.x
+        y: rightBlock.y
+        width: rightBlock.width
+        height: mediaRow.height
+        pressedScale: 0.97
+        onClicked: ShellState.openMedia()
     }
 }

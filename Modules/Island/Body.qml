@@ -110,7 +110,7 @@ Item {
                 readonly property bool current: ShellState.tab === modelData.id
                 readonly property int warmDelay: root.warm[modelData.id] ?? 0
                 readonly property int side: current ? (root.prevIdx < index ? 1 : -1) : (index < root.curIdx ? -1 : 1)
-                readonly property real shift: (1 - Motion.clamp01(presence.value)) * side * 28
+                readonly property real shift: (1 - Motion.clamp01(presence.value)) * side * (current ? 24 : 12)
                 property bool kept: false
 
                 anchors.fill: parent
@@ -135,7 +135,7 @@ Item {
                     id: presence
 
                     target: slot.current ? 1 : 0
-                    token: Motion.effectsDefault
+                    token: slot.current ? Motion.effectsDefault : Motion.effectsFast
                     epsilon: 0.002
                 }
 

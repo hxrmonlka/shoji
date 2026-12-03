@@ -53,15 +53,44 @@ PanelWindow {
     property bool glanceFrom: false
     readonly property bool glanceOpen: ShellState.glance || (win.expanded && glanceFrom)
     readonly property real glanceProgress: Math.max(0, glanceSpring.value)
-    readonly property real impact: 0.3
-    readonly property real shellProgress: Motion.soft(morph.value, impact)
-    readonly property real shellPopup: Motion.soft(popupSpring.value, impact)
-    readonly property real shellOsd: Motion.soft(osdSpring.value, impact)
-    readonly property real shellPower: Motion.soft(powerSpring.value, impact)
-    readonly property real shellSpotlight: Motion.soft(spotlightSpring.value, impact)
-    readonly property real shellGlance: Motion.soft(glanceSpring.value, impact)
-    readonly property real shellRestWidth: Motion.lerp(Motion.lerp(Motion.lerp(pillWidth, popupWidth, shellPopup), osdWidth, shellOsd), glanceWidth, shellGlance)
-    readonly property real shellRestHeight: Motion.lerp(Motion.lerp(Motion.lerp(pillHeight, popupHeight, shellPopup), osdHeight, shellOsd), glanceHeight, shellGlance)
+    readonly property string mode: powerOpen ? "power" : spotlightOpen ? "spotlight" : expanded ? "tab" : glanceOpen ? "glance" : popupOpen ? "popup" : osdOpen ? "osd" : "rest"
+    readonly property real wantWidth: mode === "power" ? powerWidth : mode === "spotlight" ? spotlightWidth : mode === "tab" ? tabWidth : mode === "glance" ? glanceWidth : mode === "popup" ? popupWidth : mode === "osd" ? osdWidth : pillWidth
+    readonly property real wantHeight: mode === "power" ? powerHeight : mode === "spotlight" ? spotlightPanel.wantedHeight : mode === "tab" ? tabHeight : mode === "glance" ? glanceHeight : mode === "popup" ? popupHeight : mode === "osd" ? osdHeight : pillHeight
+    readonly property real wantRadius: mode === "power" || mode === "spotlight" || mode === "tab" ? Settings.panelRadius : mode === "glance" ? glanceRadius : mode === "popup" ? Math.min(Settings.panelRadius, 28) : mode === "osd" ? osdHeight / 2 : pillHeight / 2
+    readonly property var panelModes: ["tab", "spotlight", "power"]
+    property string lastMode: "rest"
+    property real fadeStart: 0.4
+    property bool geoReady: false
+
+    onModeChanged: {
+        fadeStart = panelModes.includes(lastMode) && panelModes.includes(mode) ? 0 : 0.4;
+        lastMode = mode;
+    }
+
+    function snapGeometry(): void {
+        geoW.value = wantWidth;
+        geoW.velocity = 0;
+        geoH.value = wantHeight;
+        geoH.velocity = 0;
+        geoR.value = wantRadius;
+        geoR.velocity = 0;
+        geoReady = true;
+    }
+
+    function seedFromCircle(): void {
+        const src = mediaProgress > 0.05 ? media : controlProgress > 0.05 ? control : null;
+        if (!src)
+            return;
+        geoW.value = src.width;
+        geoW.velocity = 0;
+        geoH.value = src.height;
+        geoH.velocity = 0;
+        geoR.value = src.radiusNow;
+        geoR.velocity = 0;
+        geoW.kick();
+        geoH.kick();
+        geoR.kick();
+    }
 
     property bool keysGrabbed: false
     property bool handoff: false
@@ -72,7 +101,7 @@ PanelWindow {
 
     function captureHandoff(): void {
         let src = null;
-        if (progress > 0.05)
+        if (progress > 0.05 || glanceProgress > 0.3)
             src = island;
         else if (mediaProgress > 0.05)
             src = media;
@@ -144,7 +173,10 @@ PanelWindow {
             handoff = false;
     }
 
-    Component.onCompleted: IslandHandoff.register(screen ? screen.name : "", win)
+    Component.onCompleted: {
+        IslandHandoff.register(screen ? screen.name : "", win);
+        Qt.callLater(snapGeometry);
+    }
     Component.onDestruction: IslandHandoff.unregister(screen ? screen.name : "", win)
 
     onMediaProgressChanged: settleHandoff()
@@ -255,6 +287,8 @@ PanelWindow {
         target: ShellState
 
         function onExpandedChanged() {
+            if (ShellState.expanded)
+                win.seedFromCircle();
             Qt.callLater(win.claimFocus);
         }
 
@@ -275,10 +309,14 @@ PanelWindow {
         }
 
         function onPowerChanged() {
+            if (ShellState.power)
+                win.seedFromCircle();
             Qt.callLater(win.claimFocus);
         }
 
         function onSpotlightChanged() {
+            if (win.spotlightOpen)
+                win.seedFromCircle();
             Qt.callLater(win.claimFocus);
         }
 
@@ -325,6 +363,30 @@ PanelWindow {
         target: win.expanded ? 0 : 1
         token: win.expanded ? Motion.effectsFast : Motion.lag
         epsilon: 0.0005
+    }
+
+    Spring {
+        id: geoW
+
+        target: win.wantWidth
+        token: win.mode === "rest" ? Motion.settle : Motion.spatialDefault
+        epsilon: 0.05
+    }
+
+    Spring {
+        id: geoH
+
+        target: win.wantHeight
+        token: win.mode === "rest" ? Motion.settle : Motion.spatialDefault
+        epsilon: 0.05
+    }
+
+    Spring {
+        id: geoR
+
+        target: win.wantRadius
+        token: win.mode === "rest" ? Motion.settle : Motion.spatialDefault
+        epsilon: 0.05
     }
 
     Spring {
@@ -423,9 +485,9 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        width: Motion.lerp(Motion.lerp(Motion.lerp(win.shellRestWidth, panelW.value, win.shellProgress), win.powerWidth, win.shellPower), win.spotlightWidth, win.shellSpotlight)
-        height: Motion.lerp(Motion.lerp(Motion.lerp(win.shellRestHeight, panelH.value, win.shellProgress), win.powerHeight, win.shellPower), spotlightH.value, win.shellSpotlight)
-        radius: Motion.lerp(Motion.lerp(Motion.lerp(Motion.lerp(win.pillHeight / 2, Math.min(Settings.panelRadius, 28), win.popupProgress), win.osdHeight / 2, win.osdProgress), win.glanceRadius, Motion.clamp01(win.glanceProgress)), Settings.panelRadius, Math.max(win.progress, win.powerProgress, win.spotlightProgress))
+        width: Math.max(0, win.geoReady ? geoW.value : win.wantWidth)
+        height: Math.max(0, win.geoReady ? geoH.value : win.wantHeight)
+        radius: Math.min(Math.max(0, win.geoReady ? geoR.value : win.wantRadius), Math.min(width, height) / 2)
         color: Theme.glass(Theme.m3SurfaceContainer)
         border.width: 1
         border.color: Theme.m3OutlineVariant
@@ -543,7 +605,7 @@ PanelWindow {
             anchors.top: parent.top
             width: panelW.value
             height: panelH.value
-            opacity: Motion.clamp01((win.progress - 0.4) / 0.4)
+            opacity: Motion.clamp01((win.progress - (win.mode === "tab" ? win.fadeStart : 0.4)) / 0.4)
             visible: opacity > 0
         }
 
@@ -556,7 +618,7 @@ PanelWindow {
             height: spotlightH.value
             maxHeight: win.spotlightMaxHeight
             active: win.spotlightScreen
-            opacity: Motion.clamp01((win.spotlightProgress - 0.4) / 0.4)
+            opacity: Motion.clamp01((win.spotlightProgress - (win.mode === "spotlight" ? win.fadeStart : 0.4)) / 0.4)
             visible: opacity > 0
         }
 
@@ -567,7 +629,7 @@ PanelWindow {
             anchors.top: parent.top
             width: win.powerWidth
             height: win.powerHeight
-            opacity: Motion.clamp01((win.powerProgress - 0.5) / 0.4)
+            opacity: Motion.clamp01((win.powerProgress - (win.mode === "power" && win.fadeStart === 0 ? 0 : 0.5)) / 0.4)
             visible: opacity > 0
         }
 
@@ -589,7 +651,7 @@ PanelWindow {
         panelHeight: Settings.mediaPanelHeight
         panelRadius: Settings.panelRadius
         progress: win.mediaProgress
-        hiddenBy: Math.max(win.mediaOpen && win.handoff ? 0 : Math.max(win.progress, win.controlProgress) / 0.3, win.mergeProgress / 0.7, win.glanceProgress / 0.3, win.mergedHide)
+        hiddenBy: Math.max(win.mediaOpen && win.handoff ? 0 : Math.max(win.progress, win.controlProgress) / 0.3, win.mergeProgress / 0.7, win.mediaOpen && win.handoff ? 0 : win.glanceProgress / 0.3, win.mergedHide)
         handoff: win.handoff
         fromX: win.fromX
         fromW: win.fromW
@@ -616,7 +678,7 @@ PanelWindow {
         panelHeight: Settings.controlPanelHeight
         panelRadius: Settings.panelRadius
         progress: win.controlProgress
-        hiddenBy: Math.max(win.controlOpen && win.handoff ? 0 : Math.max(win.progress, win.mediaProgress) / 0.3, win.mergeProgress / 0.7, win.glanceProgress / 0.3, win.mergedHide)
+        hiddenBy: Math.max(win.controlOpen && win.handoff ? 0 : Math.max(win.progress, win.mediaProgress) / 0.3, win.mergeProgress / 0.7, win.controlOpen && win.handoff ? 0 : win.glanceProgress / 0.3, win.mergedHide)
         handoff: win.handoff
         fromX: win.fromX
         fromW: win.fromW

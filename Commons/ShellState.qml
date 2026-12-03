@@ -120,6 +120,33 @@ QtObject {
         pin();
     }
 
+    function openMedia(): void {
+        if (Settings.mergeCircles) {
+            openTab("media");
+            return;
+        }
+        media = true;
+        pin();
+    }
+
+    property real wheelAcc: 0
+
+    function stepVolume(dy: real): void {
+        if (dy === 0 || !Audio.ready)
+            return;
+        if (wheelAcc * dy < 0)
+            wheelAcc = 0;
+        wheelAcc += dy;
+        const notches = Math.trunc(wheelAcc / 120);
+        if (notches === 0)
+            return;
+        wheelAcc -= notches * 120;
+        const step = Math.max(1, Settings.scrollStep);
+        const current = Math.round(Audio.volume * 100);
+        const base = notches > 0 ? Math.floor(current / step) : Math.ceil(current / step);
+        Audio.setVolume(Math.max(0, (base + notches) * step) / 100);
+    }
+
     function toggleGlance(): void {
         if (glance)
             glance = false;

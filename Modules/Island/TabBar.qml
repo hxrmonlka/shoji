@@ -107,6 +107,15 @@ Item {
                         height: root.chipHeight
                         radius: height / 2
                         color: chipFill.color
+                        scale: chipPress.value
+
+                        Spring {
+                            id: chipPress
+
+                            target: chipArea.pressed ? 0.95 : 1
+                            token: Motion.spatialFast
+                            epsilon: 0.001
+                        }
 
                         ColorSpring {
                             id: chipFill
