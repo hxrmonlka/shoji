@@ -61,6 +61,17 @@ PanelWindow {
     property string lastMode: "rest"
     property real fadeStart: 0.4
     property bool geoReady: false
+    readonly property real impact: 0.3
+    property bool shrinkW: false
+    property bool shrinkH: false
+    property bool shrinkR: false
+    readonly property real softW: soften(geoW.value, geoW.target, shrinkW)
+    readonly property real softH: soften(geoH.value, geoH.target, shrinkH)
+    readonly property real softR: soften(geoR.value, geoR.target, shrinkR)
+
+    function soften(value: real, target: real, shrinking: bool): real {
+        return shrinking && value < target ? target + (value - target) * impact : value;
+    }
 
     onModeChanged: {
         fadeStart = panelModes.includes(lastMode) && panelModes.includes(mode) ? 0 : 0.4;
@@ -371,6 +382,7 @@ PanelWindow {
         target: win.wantWidth
         token: win.mode === "rest" ? Motion.settle : Motion.spatialDefault
         epsilon: 0.05
+        onTargetChanged: win.shrinkW = target < value
     }
 
     Spring {
@@ -379,6 +391,7 @@ PanelWindow {
         target: win.wantHeight
         token: win.mode === "rest" ? Motion.settle : Motion.spatialDefault
         epsilon: 0.05
+        onTargetChanged: win.shrinkH = target < value
     }
 
     Spring {
@@ -387,6 +400,7 @@ PanelWindow {
         target: win.wantRadius
         token: win.mode === "rest" ? Motion.settle : Motion.spatialDefault
         epsilon: 0.05
+        onTargetChanged: win.shrinkR = target < value
     }
 
     Spring {
@@ -485,9 +499,9 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        width: Math.max(0, win.geoReady ? geoW.value : win.wantWidth)
-        height: Math.max(0, win.geoReady ? geoH.value : win.wantHeight)
-        radius: Math.min(Math.max(0, win.geoReady ? geoR.value : win.wantRadius), Math.min(width, height) / 2)
+        width: Math.max(0, win.geoReady ? win.softW : win.wantWidth)
+        height: Math.max(0, win.geoReady ? win.softH : win.wantHeight)
+        radius: Math.min(Math.max(0, win.geoReady ? win.softR : win.wantRadius), Math.min(width, height) / 2)
         color: Theme.glass(Theme.m3SurfaceContainer)
         border.width: 1
         border.color: Theme.m3OutlineVariant
