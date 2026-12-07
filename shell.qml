@@ -8,6 +8,7 @@ import qs.Modules.Lock
 import qs.Modules.Screenshot
 import qs.Modules.Settings
 import qs.Modules.Wallpaper
+import qs.Modules.Widgets
 
 ShellRoot {
     Component.onCompleted: {
@@ -43,6 +44,15 @@ ShellRoot {
         model: Quickshell.screens
 
         Wallpaper {
+            required property var modelData
+            screen: modelData
+        }
+    }
+
+    Variants {
+        model: Quickshell.screens
+
+        WidgetLayer {
             required property var modelData
             screen: modelData
         }
@@ -283,6 +293,54 @@ ShellRoot {
 
         function brightness(steps: real): void {
             ShellState.adjust("brightness", steps * 120);
+        }
+    }
+
+    IpcHandler {
+        target: "widgets"
+
+        function toggle(): void {
+            Settings.set("widgetsEnabled", !Settings.get("widgetsEnabled"));
+        }
+
+        function show(id: string): bool {
+            const key = WidgetLayout.keys[id];
+            return key !== undefined && Settings.set(key, true);
+        }
+
+        function hide(id: string): bool {
+            const key = WidgetLayout.keys[id];
+            return key !== undefined && Settings.set(key, false);
+        }
+
+        function lock(id: string): bool {
+            if (WidgetLayout.keys[id] === undefined)
+                return false;
+            WidgetLayout.setLockedEverywhere(id, true);
+            return true;
+        }
+
+        function unlock(id: string): bool {
+            if (WidgetLayout.keys[id] === undefined)
+                return false;
+            WidgetLayout.setLockedEverywhere(id, false);
+            return true;
+        }
+
+        function reset(): void {
+            WidgetLayout.resetAll();
+        }
+
+        function presetSave(): bool {
+            return WidgetLayout.savePreset(Wallpapers.current);
+        }
+
+        function presetApply(): bool {
+            return WidgetLayout.applyPreset(Wallpapers.current);
+        }
+
+        function presetClear(): bool {
+            return WidgetLayout.clearPreset(Wallpapers.current);
         }
     }
 

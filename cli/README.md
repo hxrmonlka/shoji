@@ -373,6 +373,8 @@ shoji screenshot fullscreen | window | region | output <name>
 shoji awake toggle | on <minutes> | off
 shoji mic toggle | mute | unmute | state
 shoji notifications clear | toggle-dnd | dnd <true|false|on|off> | hide-popup
+shoji widgets toggle | show <id> | hide <id> | lock <id> | unlock <id> | reset
+shoji widgets preset-save | preset-apply | preset-clear   # id: clock|disk|weather|profile|temp
 shoji osd volume <steps> | brightness <steps>
 shoji clipboard toggle | open | close
 shoji monitor toggle | open | close

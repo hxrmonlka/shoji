@@ -31,6 +31,11 @@ QtObject {
             icon: "\uf205"
         },
         {
+            id: "widgets",
+            title: "Widgets",
+            icon: "\uf009"
+        },
+        {
             id: "colors",
             title: "Colors",
             icon: "\uf043"
@@ -635,6 +640,189 @@ QtObject {
             max: 86400,
             step: 1,
             def: 0
+        },
+        {
+            key: "widgetsEnabled",
+            cat: "widgets",
+            section: "Desktop widgets",
+            label: "Show desktop widgets",
+            desc: "Master switch for every widget on the desktop.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetsAllScreens",
+            cat: "widgets",
+            section: "Desktop widgets",
+            label: "Show on every screen",
+            desc: "Off keeps the widgets on the first screen only.",
+            type: "bool",
+            def: false
+        },
+        {
+            key: "widgetSnap",
+            cat: "widgets",
+            section: "Desktop widgets",
+            label: "Snap to grid",
+            desc: "Snap a dropped widget to an 8 px grid.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetPresetAuto",
+            cat: "widgets",
+            section: "Wallpaper layouts",
+            label: "Apply layout with wallpaper",
+            desc: "Move the widgets to the layout saved for a wallpaper when that wallpaper is set. Locked widgets stay in place.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetPresets",
+            cat: "widgets",
+            section: "Wallpaper layouts",
+            label: "Layout for this wallpaper",
+            desc: "Save where the widgets sit now for the current wallpaper, or clear it.",
+            type: "widgetpresets",
+            def: ""
+        },
+        {
+            key: "widgetClock",
+            cat: "widgets",
+            section: "Clock",
+            label: "Clock widget",
+            desc: "Show the clock widget.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetClockStyle",
+            cat: "widgets",
+            section: "Clock",
+            label: "Style",
+            desc: "Digital or analog face.",
+            type: "choice",
+            options: [
+                {
+                    value: "digital",
+                    label: "Digital"
+                },
+                {
+                    value: "analog",
+                    label: "Analog"
+                }
+            ],
+            def: "digital"
+        },
+        {
+            key: "widgetClock24h",
+            cat: "widgets",
+            section: "Clock",
+            label: "24-hour time",
+            desc: "Use 24-hour time on the digital face.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetDisk",
+            cat: "widgets",
+            section: "Disk usage",
+            label: "Disk widget",
+            desc: "Show the disk usage widget. Disk polling runs only while it is shown.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetDiskMount",
+            cat: "widgets",
+            section: "Disk usage",
+            label: "Mount point",
+            desc: "Mount point to show. Click the widget to cycle through mounts. Mounts that share a device with a shorter mount are merged.",
+            type: "string",
+            def: "/"
+        },
+        {
+            key: "widgetWeather",
+            cat: "widgets",
+            section: "Weather",
+            label: "Weather widget",
+            desc: "Show the weather widget. Weather data is fetched only while it is shown.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetWeatherUnit",
+            cat: "widgets",
+            section: "Weather",
+            label: "Temperature unit",
+            desc: "Unit used by the weather widget.",
+            type: "choice",
+            options: [
+                {
+                    value: "celsius",
+                    label: "Celsius"
+                },
+                {
+                    value: "fahrenheit",
+                    label: "Fahrenheit"
+                }
+            ],
+            def: "celsius"
+        },
+        {
+            key: "widgetWeatherLat",
+            cat: "widgets",
+            section: "Weather",
+            label: "Latitude override",
+            desc: "Leave empty to locate by IP address. Set both latitude and longitude to skip the IP lookup.",
+            type: "string",
+            def: ""
+        },
+        {
+            key: "widgetWeatherLon",
+            cat: "widgets",
+            section: "Weather",
+            label: "Longitude override",
+            desc: "Leave empty to locate by IP address.",
+            type: "string",
+            def: ""
+        },
+        {
+            key: "widgetProfile",
+            cat: "widgets",
+            section: "Profile",
+            label: "Profile widget",
+            desc: "Show the user and system details widget.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetTemp",
+            cat: "widgets",
+            section: "Temperature",
+            label: "Temperature widget",
+            desc: "Show CPU and GPU temperatures. Sensors are read only while it is shown.",
+            type: "bool",
+            def: true
+        },
+        {
+            key: "widgetTempUnit",
+            cat: "widgets",
+            section: "Temperature",
+            label: "Temperature unit",
+            desc: "Unit used by the temperature widget.",
+            type: "choice",
+            options: [
+                {
+                    value: "celsius",
+                    label: "Celsius"
+                },
+                {
+                    value: "fahrenheit",
+                    label: "Fahrenheit"
+                }
+            ],
+            def: "celsius"
         }
     ]
 
@@ -713,7 +901,7 @@ QtObject {
                 return v;
             return d.def;
         }
-        if (d.type === "string" || d.type === "scheme")
+        if (d.type === "string" || d.type === "scheme" || d.type === "widgetpresets")
             return typeof v === "string" ? v : d.def;
         if (d.type === "bool")
             return typeof v === "boolean" ? v : d.def;
@@ -723,7 +911,7 @@ QtObject {
 
     function set(key, raw) {
         const d = defs[key];
-        if (!d)
+        if (!d || d.type === "widgetpresets")
             return false;
         let v;
         if (d.type === "choice") {

@@ -90,6 +90,17 @@ const struct shoji_cmd shoji_ipc_table[] = {
         { "monitor", "open", "monitor", "open", { { 0, NULL }, { 0, NULL } }, 0 },
         { "monitor", "close", "monitor", "close", { { 0, NULL }, { 0, NULL } }, 0 },
 
+        /* widgets ---------------------------------------------------------- */
+        { "widgets", "toggle", "widgets", "toggle", { { 0, NULL }, { 0, NULL } }, 0 },
+        { "widgets", "show", "widgets", "show", { { SHOJI_ARG_STRING, "id" }, { 0, NULL } }, 1 },
+        { "widgets", "hide", "widgets", "hide", { { SHOJI_ARG_STRING, "id" }, { 0, NULL } }, 1 },
+        { "widgets", "lock", "widgets", "lock", { { SHOJI_ARG_STRING, "id" }, { 0, NULL } }, 1 },
+        { "widgets", "unlock", "widgets", "unlock", { { SHOJI_ARG_STRING, "id" }, { 0, NULL } }, 1 },
+        { "widgets", "reset", "widgets", "reset", { { 0, NULL }, { 0, NULL } }, 0 },
+        { "widgets", "preset-save", "widgets", "presetSave", { { 0, NULL }, { 0, NULL } }, 0 },
+        { "widgets", "preset-apply", "widgets", "presetApply", { { 0, NULL }, { 0, NULL } }, 0 },
+        { "widgets", "preset-clear", "widgets", "presetClear", { { 0, NULL }, { 0, NULL } }, 0 },
+
         /* colorpicker ------------------------------------------------------- */
         { "colorpicker", "copy", "colorpicker", "copy", { { 0, NULL }, { 0, NULL } }, 0 },
         { "colorpicker", "pick", "colorpicker", "pick", { { 0, NULL }, { 0, NULL } }, 0 },

@@ -429,6 +429,8 @@ void shoji_print_help(void)
         printf("  osd       volume <steps>|brightness <steps>\n");
         printf("  clipboard toggle|open|close\n");
         printf("  monitor   toggle|open|close\n");
+        printf("  widgets   toggle|show <id>|hide <id>|lock <id>|unlock <id>|reset|\n");
+        printf("            preset-save|preset-apply|preset-clear\n");
         printf("  colorpicker copy|pick|gui|cancel|hex\n");
         printf("  settings  list [category]|dump|export|get <key>|set <key> <value>|\n");
         printf("            reset|reload|open|close|toggle\n");

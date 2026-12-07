@@ -8,7 +8,7 @@ Item {
     required property var entry
 
     readonly property string kind: entry.type ?? "int"
-    readonly property real body: kind === "bool" ? toggleRow.implicitHeight : kind === "string" ? textRow.implicitHeight : kind === "choice" ? choiceRow.implicitHeight : kind === "scheme" ? schemeCol.implicitHeight : sliderRow.implicitHeight
+    readonly property real body: kind === "bool" ? toggleRow.implicitHeight : kind === "string" ? textRow.implicitHeight : kind === "choice" ? choiceRow.implicitHeight : kind === "scheme" ? schemeCol.implicitHeight : kind === "widgetpresets" ? presetRow.implicitHeight : sliderRow.implicitHeight
 
     implicitHeight: body + 28
 
@@ -117,7 +117,7 @@ Item {
     RowLayout {
         id: sliderRow
 
-        visible: root.kind !== "bool" && root.kind !== "string" && root.kind !== "choice" && root.kind !== "scheme"
+        visible: root.kind !== "bool" && root.kind !== "string" && root.kind !== "choice" && root.kind !== "scheme" && root.kind !== "widgetpresets"
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: 20
@@ -310,6 +310,103 @@ Item {
 
         SchemeGrid {
             Layout.fillWidth: true
+        }
+    }
+
+    RowLayout {
+        id: presetRow
+
+        readonly property bool saved: WidgetLayout.hasPreset(Wallpapers.current)
+
+        visible: root.kind === "widgetpresets"
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 16
+
+        Caption {
+            Layout.preferredWidth: 240
+            entry: root.entry
+        }
+
+        Row {
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
+            spacing: 8
+
+            Repeater {
+                model: [
+                    {
+                        label: presetRow.saved ? "Update layout" : "Save layout",
+                        enabled: Wallpapers.current.length > 0,
+                        save: true
+                    },
+                    {
+                        label: "Clear",
+                        enabled: presetRow.saved,
+                        save: false
+                    }
+                ]
+
+                Rectangle {
+                    id: action
+
+                    required property var modelData
+
+                    width: actionLabel.implicitWidth + 30
+                    height: 34
+                    radius: 17
+                    color: actionFill.color
+                    border.width: 1
+                    border.color: Theme.m3OutlineVariant
+                    opacity: modelData.enabled ? 1 : 0.4
+
+                    ColorSpring {
+                        id: actionFill
+
+                        target: actionArea.containsMouse && action.modelData.enabled ? Theme.glassInner(Theme.m3SurfaceContainerHighest) : "transparent"
+                    }
+
+                    Text {
+                        id: actionLabel
+
+                        anchors.centerIn: parent
+                        text: action.modelData.label
+                        color: Theme.m3OnSurfaceVariant
+                        font.family: Theme.fontUi
+                        font.pixelSize: 13
+                        font.weight: Font.Medium
+                    }
+
+                    Ripple {
+                        id: ripple3
+
+                        anchors.fill: parent
+                        radius: parent.radius
+                    }
+
+                    MouseArea {
+                        id: actionArea
+
+                        anchors.fill: parent
+                        enabled: action.modelData.enabled
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onPressed: mouse => ripple3.press(actionArea, mouse)
+                        onClicked: action.modelData.save ? WidgetLayout.savePreset(Wallpapers.current) : WidgetLayout.clearPreset(Wallpapers.current)
+                    }
+                }
+            }
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: presetRow.saved ? "Saved for this wallpaper" : "No layout saved"
+                color: Theme.m3OnSurfaceVariant
+                font.family: Theme.fontUi
+                font.pixelSize: 12
+            }
         }
     }
 }

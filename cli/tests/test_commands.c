@@ -43,6 +43,9 @@ static const struct frozen frozen_handlers[] = {
         { "theme", "list" }, { "theme", "preview" },
         { "clipboard", "toggle" }, { "clipboard", "open" }, { "clipboard", "close" },
         { "monitor", "toggle" }, { "monitor", "open" }, { "monitor", "close" },
+        { "widgets", "toggle" }, { "widgets", "show" }, { "widgets", "hide" },
+        { "widgets", "lock" }, { "widgets", "unlock" }, { "widgets", "reset" },
+        { "widgets", "presetSave" }, { "widgets", "presetApply" }, { "widgets", "presetClear" },
         { "colorpicker", "copy" }, { "colorpicker", "pick" }, { "colorpicker", "gui" },
         { "colorpicker", "cancel" }, { "colorpicker", "hex" },
         { "mic", "toggle" }, { "mic", "mute" }, { "mic", "unmute" }, { "mic", "state" },
@@ -108,6 +111,14 @@ void test_commands(void)
                 c = shoji_ipc_table_find("screenshot", "output");
                 CHECK(c && c->arg_count == 1 && c->args[0].type == SHOJI_ARG_STRING,
                       "screenshot output takes one string");
+
+                c = shoji_ipc_table_find("widgets", "show");
+                CHECK(c && c->arg_count == 1 && c->args[0].type == SHOJI_ARG_STRING,
+                      "shoji widgets show <id> -> widgets.show(string)");
+
+                c = shoji_ipc_table_find("widgets", "preset-save");
+                CHECK(c && strcmp(c->function, "presetSave") == 0 && c->arg_count == 0,
+                      "shoji widgets preset-save -> widgets.presetSave()");
 
                 c = shoji_ipc_table_find("lock", "activate");
                 CHECK(c && c->arg_count == 0, "shoji lock activate -> lock.activate()");
