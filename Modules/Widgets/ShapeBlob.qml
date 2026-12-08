@@ -6,6 +6,7 @@ Item {
     id: root
 
     property int kind: 3
+    property string path: ""
     property real size: 100
     property color fill: Theme.m3PrimaryContainer
 
@@ -27,7 +28,7 @@ Item {
                 fillColor: root.fill
 
                 PathSvg {
-                    path: MaterialShapes.build(root.kind)
+                    path: root.path.length > 0 ? root.path : MaterialShapes.build(root.kind)
                 }
             }
         }

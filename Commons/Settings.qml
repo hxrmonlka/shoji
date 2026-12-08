@@ -700,7 +700,7 @@ QtObject {
             cat: "widgets",
             section: "Clock",
             label: "Style",
-            desc: "Digital or analog face.",
+            desc: "Analog (Pixel style) or digital face.",
             type: "choice",
             options: [
                 {
@@ -712,7 +712,7 @@ QtObject {
                     label: "Analog"
                 }
             ],
-            def: "digital"
+            def: "analog"
         },
         {
             key: "widgetClock24h",

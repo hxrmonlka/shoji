@@ -10,6 +10,7 @@ Item {
     readonly property var now: clock.date
     readonly property string hours: h24 ? Qt.formatTime(now, "HH") : Qt.formatTime(now, "hh")
     readonly property string minutes: Qt.formatTime(now, "mm")
+    readonly property string cookie: MaterialShapes.polar(t => 0.915 + 0.085 * Math.cos(12 * t), 192)
     readonly property real minuteTotal: Math.floor(now.getTime() / 60000) - now.getTimezoneOffset()
 
     implicitWidth: 208
@@ -39,6 +40,7 @@ Item {
         anchors.fill: parent
         size: parent.width
         kind: 3
+        path: root.analog ? root.cookie : ""
         fill: Theme.m3PrimaryContainer
     }
 
@@ -148,55 +150,41 @@ Item {
         anchors.fill: parent
         visible: root.analog
 
-        Repeater {
-            model: 12
-
-            Rectangle {
-                required property int index
-
-                width: index % 3 === 0 ? 5 : 3
-                height: index % 3 === 0 ? 14 : 8
-                radius: width / 2
-                color: Theme.m3OnPrimaryContainer
-                opacity: index % 3 === 0 ? 0.8 : 0.45
-                x: root.width / 2 - width / 2
-                y: root.height / 2 - 78
-                transform: Rotation {
-                    origin.x: width / 2
-                    origin.y: 78
-                    angle: index * 30
-                }
+        Rectangle {
+            width: 16
+            height: 66 + width / 2
+            radius: width / 2
+            color: Qt.alpha(Theme.m3OnPrimaryContainer, 0.5)
+            x: root.width / 2 - width / 2
+            y: root.height / 2 - 66
+            transform: Rotation {
+                origin.x: 8
+                origin.y: 66
+                angle: minuteHand.value
             }
         }
 
         Rectangle {
-            width: 7
-            height: 50
-            radius: 3.5
-            color: Theme.m3OnPrimaryContainer
+            width: 16
+            height: 56 + width / 2
+            radius: width / 2
+            color: Theme.m3Primary
             x: root.width / 2 - width / 2
-            y: root.height / 2 - height
-            transformOrigin: Item.Bottom
-            rotation: hourHand.value
+            y: root.height / 2 - 56
+            transform: Rotation {
+                origin.x: 8
+                origin.y: 56
+                angle: hourHand.value
+            }
         }
 
         Rectangle {
-            width: 5
-            height: 72
-            radius: 2.5
-            color: Theme.m3Primary
+            width: 18
+            height: 18
+            radius: 9
+            color: Theme.m3Tertiary
             x: root.width / 2 - width / 2
-            y: root.height / 2 - height
-            transformOrigin: Item.Bottom
-            rotation: minuteHand.value
-        }
-
-        Rectangle {
-            width: 14
-            height: 14
-            radius: 7
-            color: Theme.m3Primary
-            anchors.centerIn: parent
+            y: root.height / 2 + 76 - height / 2
         }
     }
 }
