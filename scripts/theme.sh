@@ -41,6 +41,11 @@ has gtk && active="$active gtk"
 has helium && [ -w /etc/chromium/policies/managed/shoji-color.json ] && active="$active helium"
 has spotify && command -v shoji-spicetify-apply >/dev/null 2>&1 && active="$active spotify"
 has zed && [ -d "$conf/zed" ] && mkdir -p "$conf/zed/themes" && active="$active zed"
+has zen && sh "$shell/scripts/zen.sh" detect >/dev/null 2>&1 && mkdir -p "$state/zen" && active="$active zen"
+
+if ! has zen && [ -f "$state/zen/managed" ]; then
+    sh "$shell/scripts/zen.sh" remove "$state" >/dev/null 2>&1 || printf '%s\n' "Shoji: Zen cleanup failed" >&2
+fi
 
 if [ "$blur" = "true" ]; then
     cp "$shell/matugen/templates/mango-colors.conf" "$tpl/mango-colors.conf"
@@ -110,6 +115,9 @@ for id in $active; do
             ;;
         spotify)
             shoji-spicetify-apply "$state/spotify-colors.json" || printf '%s\n' "Shoji: Spotify color update failed" >&2
+            ;;
+        zen)
+            sh "$shell/scripts/zen.sh" apply "$state" || printf '%s\n' "Shoji: Zen theme was not fully applied" >&2
             ;;
     esac
 done

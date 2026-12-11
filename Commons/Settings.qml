@@ -547,6 +547,15 @@ QtObject {
             def: true
         },
         {
+            key: "themeZen",
+            cat: "theming",
+            section: "Apps",
+            label: "Zen Browser",
+            desc: "Writes shoji-zen.css into the default profile of each Zen install and manages a marked block in userChrome.css and user.js. Restart Zen to load changes.",
+            type: "bool",
+            def: false
+        },
+        {
             key: "themeRadius",
             cat: "theming",
             section: "Shape",
@@ -881,6 +890,7 @@ QtObject {
     readonly property bool themeHelium: get("themeHelium")
     readonly property bool themeSpotify: get("themeSpotify")
     readonly property bool themeZed: get("themeZed")
+    readonly property bool themeZen: get("themeZen")
     readonly property int themeRadius: get("themeRadius")
     readonly property bool shufflePasswordShapes: get("shufflePasswordShapes")
     readonly property bool materialPasswordShapes: get("materialPasswordShapes")

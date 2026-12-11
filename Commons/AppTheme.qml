@@ -39,6 +39,10 @@ QtObject {
         {
             id: "zed",
             key: "themeZed"
+        },
+        {
+            id: "zen",
+            key: "themeZen"
         }
     ]
     readonly property string enabled: apps.filter(a => Settings.get(a.key)).map(a => a.id).join(" ")
