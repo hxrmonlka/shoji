@@ -25,7 +25,10 @@
     --shoji-zen-highlight: color-mix(in srgb, {{colors.primary.default.hex}} 18%, transparent);
 }
 
-:root {
+:root,
+#main-window,
+#zen-main-app-wrapper,
+#navigator-toolbox {
     --zen-primary-color: var(--shoji-zen-primary) !important;
     --zen-colors-primary: var(--shoji-zen-surface-container) !important;
     --zen-colors-secondary: var(--shoji-zen-surface-high) !important;
@@ -43,16 +46,25 @@
     --lwt-accent-color: var(--shoji-zen-surface-container) !important;
     --lwt-text-color: var(--shoji-zen-text) !important;
     --toolbar-bgcolor: var(--shoji-zen-surface-container) !important;
+    --toolbar-background-color: var(--shoji-zen-surface-container) !important;
+    --toolbox-bgcolor: var(--shoji-zen-surface-container) !important;
+    --toolbox-background-color: var(--shoji-zen-surface-container) !important;
     --toolbar-color: var(--shoji-zen-text) !important;
+    --toolbar-text-color: var(--shoji-zen-text) !important;
     --toolbar-field-background-color: var(--shoji-zen-surface-high) !important;
     --toolbar-field-color: var(--shoji-zen-text) !important;
     --toolbar-field-border-color: var(--shoji-zen-border) !important;
     --toolbar-field-focus-background-color: var(--shoji-zen-surface-highest) !important;
     --toolbar-field-focus-color: var(--shoji-zen-text) !important;
     --toolbar-field-focus-border-color: var(--shoji-zen-primary) !important;
+    --toolbar-field-background-color-focus: var(--shoji-zen-surface-highest) !important;
+    --toolbar-field-text-color-focus: var(--shoji-zen-text) !important;
+    --toolbar-field-border-color-focus: var(--shoji-zen-primary) !important;
     --toolbarbutton-icon-fill: var(--shoji-zen-text) !important;
     --toolbarbutton-hover-background: var(--shoji-zen-hover) !important;
     --toolbarbutton-active-background: var(--shoji-zen-active) !important;
+    --toolbarbutton-hover-background-color: var(--shoji-zen-hover) !important;
+    --toolbarbutton-active-background-color: var(--shoji-zen-active) !important;
     --toolbarbutton-border-radius: 8px;
     --tab-selected-bgcolor: var(--shoji-zen-surface-highest) !important;
     --tab-selected-textcolor: var(--shoji-zen-text) !important;

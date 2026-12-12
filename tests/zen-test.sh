@@ -389,6 +389,9 @@ used="$(grep -oE 'colors\.[a-z_]+\.default\.hex' "$root/matugen/templates/zen.cs
 known="$(cat "$root"/matugen/templates/*.json "$root"/matugen/templates/*.conf "$root"/matugen/templates/gtk*.css "$root"/matugen/templates/equicord.css 2>/dev/null | grep -oE 'colors\.[a-z_]+\.default\.hex' | sort -u)"
 unknown="$(printf '%s\n' "$used" | while read -r name; do printf '%s\n' "$known" | grep -qxF "$name" || printf '%s\n' "$name"; done)"
 assert "template uses only color roles seen in other templates" test -z "$unknown"
+assert "template sets renamed toolbar tokens" test -n "$(grep -E '^ +--toolbar-background-color:' "$root/matugen/templates/zen.css")"
+assert "template still sets the legacy toolbar token" test -n "$(grep -E '^ +--toolbar-bgcolor:' "$root/matugen/templates/zen.css")"
+assert "template reaches the Zen wrapper elements" test -n "$(grep -E '^#zen-main-app-wrapper,' "$root/matugen/templates/zen.css")"
 assert "template has no jinja comment or block openers" test -z "$(grep -E '\{#|\{%' "$root/matugen/templates/zen.css")"
 assert "template variables use the prefix" test -z "$(grep -oE '^ +--shoji-[a-z-]+' "$root/matugen/templates/zen.css" | grep -v -- '--shoji-zen-')"
 
