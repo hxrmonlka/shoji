@@ -28,27 +28,40 @@
 :root,
 #main-window,
 #zen-main-app-wrapper,
+#zen-tabbox-wrapper,
+#zen-browser-background,
 #navigator-toolbox {
     --zen-primary-color: var(--shoji-zen-primary) !important;
-    --zen-colors-primary: var(--shoji-zen-surface-container) !important;
+    --zen-colors-primary: var(--shoji-zen-background) !important;
     --zen-colors-secondary: var(--shoji-zen-surface-high) !important;
     --zen-colors-tertiary: var(--shoji-zen-surface-low) !important;
+    --zen-main-browser-background-old: var(--shoji-zen-background) !important;
+    --zen-themed-toolbar-bg-transparent: transparent !important;
+    --toolbox-bgcolor-inactive: var(--shoji-zen-background) !important;
+    --toolbox-background-color-inactive: var(--shoji-zen-background) !important;
+    --toolbox-textcolor: var(--shoji-zen-text) !important;
+    --toolbox-text-color: var(--shoji-zen-text) !important;
+    --toolbox-textcolor-inactive: var(--shoji-zen-text) !important;
+    --toolbox-text-color-inactive: var(--shoji-zen-text) !important;
+    --lwt-sidebar-text-color: var(--shoji-zen-text) !important;
+    --lwt-sidebar-background-color: var(--shoji-zen-background) !important;
+    --newtab-text-primary-color: var(--shoji-zen-text) !important;
     --zen-colors-border: var(--shoji-zen-border) !important;
     --zen-colors-hover-bg: var(--shoji-zen-hover) !important;
     --zen-colors-input-bg: var(--shoji-zen-surface-high) !important;
-    --zen-main-browser-background: var(--shoji-zen-surface-container) !important;
-    --zen-main-browser-background-toolbar: var(--shoji-zen-surface-container) !important;
-    --zen-themed-toolbar-bg: var(--shoji-zen-surface-container) !important;
+    --zen-main-browser-background: var(--shoji-zen-background) !important;
+    --zen-main-browser-background-toolbar: var(--shoji-zen-background) !important;
+    --zen-themed-toolbar-bg: var(--shoji-zen-background) !important;
     --zen-urlbar-background: var(--shoji-zen-surface-high) !important;
     --zen-dialog-background: var(--shoji-zen-surface-high) !important;
     --zen-toolbar-element-bg: var(--shoji-zen-surface-high) !important;
 
-    --lwt-accent-color: var(--shoji-zen-surface-container) !important;
+    --lwt-accent-color: var(--shoji-zen-background) !important;
     --lwt-text-color: var(--shoji-zen-text) !important;
-    --toolbar-bgcolor: var(--shoji-zen-surface-container) !important;
-    --toolbar-background-color: var(--shoji-zen-surface-container) !important;
-    --toolbox-bgcolor: var(--shoji-zen-surface-container) !important;
-    --toolbox-background-color: var(--shoji-zen-surface-container) !important;
+    --toolbar-bgcolor: var(--shoji-zen-background) !important;
+    --toolbar-background-color: var(--shoji-zen-background) !important;
+    --toolbox-bgcolor: var(--shoji-zen-background) !important;
+    --toolbox-background-color: var(--shoji-zen-background) !important;
     --toolbar-color: var(--shoji-zen-text) !important;
     --toolbar-text-color: var(--shoji-zen-text) !important;
     --toolbar-field-background-color: var(--shoji-zen-surface-high) !important;
@@ -92,7 +105,7 @@
     --panel-description-color: var(--shoji-zen-text-muted) !important;
     --panel-item-hover-bgcolor: var(--shoji-zen-hover) !important;
     --panel-item-active-bgcolor: var(--shoji-zen-active) !important;
-    --sidebar-background-color: var(--shoji-zen-surface-container) !important;
+    --sidebar-background-color: var(--shoji-zen-background) !important;
     --sidebar-text-color: var(--shoji-zen-text) !important;
     --sidebar-border-color: var(--shoji-zen-border) !important;
     --button-primary-bgcolor: var(--shoji-zen-primary) !important;
@@ -259,4 +272,104 @@ button[default],
 .footer-button.primary {
     background-color: var(--shoji-zen-primary) !important;
     color: var(--shoji-zen-on-primary) !important;
+}
+
+#navigator-toolbox,
+#zen-tabbox-wrapper,
+.sidebar-panel,
+#TabsToolbar,
+hbox#titlebar,
+#zen-appcontent-navbar-container {
+    background-color: var(--shoji-zen-background) !important;
+}
+
+#zen-sidebar-splitter {
+    background-color: var(--shoji-zen-background) !important;
+    opacity: 1 !important;
+}
+
+.sidebar-placesTree,
+#zen-workspaces-button {
+    background-color: var(--shoji-zen-surface-low) !important;
+}
+
+.urlbar-background {
+    background-color: var(--shoji-zen-surface-low) !important;
+}
+
+#urlbar-results {
+    background-color: var(--shoji-zen-surface-low) !important;
+    color: var(--shoji-zen-text) !important;
+}
+
+.urlbarView-url {
+    color: var(--shoji-zen-primary) !important;
+}
+
+.tab-background[selected=""] {
+    background: var(--shoji-zen-surface-high) !important;
+}
+
+#back-button .toolbarbutton-icon,
+#forward-button .toolbarbutton-icon,
+#reload-button .toolbarbutton-icon,
+#stop-button .toolbarbutton-icon,
+#PanelUI-menu-button .toolbarbutton-icon,
+#unified-extensions-button .toolbarbutton-icon,
+#nav-bar-overflow-button .toolbarbutton-icon,
+#zen-toggle-compact-mode .toolbarbutton-icon {
+    fill: var(--shoji-zen-primary) !important;
+    color: var(--shoji-zen-primary) !important;
+}
+
+#back-button[disabled] .toolbarbutton-icon,
+#forward-button[disabled] .toolbarbutton-icon {
+    opacity: 0.3 !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):not([aria-disabled="true"]) {
+    --toolbarbutton-icon-fill: var(--shoji-zen-primary) !important;
+}
+
+.zen-current-workspace-indicator-name {
+    color: var(--shoji-zen-text) !important;
+}
+
+.zen-current-workspace-indicator-icon {
+    fill: var(--shoji-zen-text) !important;
+}
+
+#ContentSelectDropdown,
+#ContentSelectDropdown > menupopup {
+    --arrowpanel-background: var(--shoji-zen-surface-high) !important;
+    --arrowpanel-color: var(--shoji-zen-text) !important;
+    --arrowpanel-border-color: transparent !important;
+    background-color: var(--shoji-zen-surface-high) !important;
+    color: var(--shoji-zen-text) !important;
+}
+
+#ContentSelectDropdown menupopup menuitem[_moz-menuactive="true"] {
+    background-color: var(--shoji-zen-selection) !important;
+    color: var(--shoji-zen-selection-text) !important;
+}
+
+#PopupAutoComplete {
+    --panel-background: var(--shoji-zen-surface-high) !important;
+    --panel-color: var(--shoji-zen-text) !important;
+    --panel-border-color: transparent !important;
+}
+
+.autocomplete-richlistitem {
+    background-color: var(--shoji-zen-surface-high) !important;
+    color: var(--shoji-zen-text) !important;
+}
+
+.autocomplete-richlistitem[selected] {
+    background-color: var(--shoji-zen-primary) !important;
+    color: var(--shoji-zen-on-primary) !important;
+}
+
+.zen-toast {
+    background-color: color-mix(in srgb, var(--shoji-zen-surface-high) 85%, transparent) !important;
+    --zen-dialog-background: var(--shoji-zen-surface-high) !important;
 }
